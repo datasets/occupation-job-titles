@@ -2,7 +2,7 @@
   "name": "occupation-job-titles",
   "title": "Occupations and Their Job Titles (O*NET 31.0)",
   "status": "structured",
-  "description": "54,269 job titles mapped to the 1,016 occupations of the US O*NET-SOC classification, so a title such as 'Barista' or 'Full Stack Developer' can be matched to a standard occupation code. The median occupation has 34 titles; factory work has the most, with 2,750 for 'Production Workers, All Other'. With occupation descriptions, preparation levels (job zones) and 8,189 titles reported by workers. From the US Department of Labor's O*NET 31.0 database.",
+  "description": "54,269 job titles mapped to the 1,016 occupations of the US O*NET-SOC classification, so a title such as 'Barista' or 'Pastry Chef' can be matched to a standard occupation code. The median occupation has 34 titles; factory work has the most, with 2,750 for 'Production Workers, All Other'. With occupation descriptions, preparation levels (job zones) and 8,189 titles reported by workers and occupational experts. From the US Department of Labor's O*NET 31.0 database.",
   "version": "31.0",
   "keywords": [
     "job titles list",
@@ -72,17 +72,17 @@
           {
             "name": "description",
             "type": "string",
-            "description": "O*NET's description of the occupation."
+            "description": "The O*NET database description of the occupation."
           },
           {
             "name": "job_zone",
             "type": "integer",
-            "description": "Preparation needed, from O*NET's job zones: 2 = very little to some (zones 1 and 2 combined in 31.0), 3 = medium, 4 = considerable, 5 = extensive. Blank for 93 occupations O*NET does not rate (mostly 'All Other' groups)."
+            "description": "Preparation needed, from the O*NET job zones: 2 = very little to some (zones 1 and 2 combined in 31.0), 3 = medium, 4 = considerable, 5 = extensive. Blank for 93 occupations the O*NET database does not rate (mostly 'All Other' groups)."
           },
           {
             "name": "job_zone_name",
             "type": "string",
-            "description": "O*NET's name for the job zone."
+            "description": "The O*NET job-zone name."
           },
           {
             "name": "job_titles",
@@ -127,7 +127,7 @@
           {
             "name": "job_title",
             "type": "string",
-            "description": "Job or 'lay' title linked to the occupation (O*NET's Job Titles file, formerly Alternate Titles). A title can belong to several occupations."
+            "description": "Job or 'lay' title linked to the occupation (the O*NET Job Titles file, formerly Alternate Titles). A title can belong to several occupations."
           },
           {
             "name": "short_title",
@@ -153,7 +153,7 @@
     {
       "name": "reported-titles",
       "path": "data/reported-titles.csv",
-      "title": "Job titles reported by workers in O*NET surveys",
+      "title": "Job titles reported by workers and occupational experts in O*NET surveys",
       "format": "csv",
       "mediatype": "text/csv",
       "encoding": "utf-8",
@@ -182,7 +182,7 @@
           {
             "name": "shown_in_my_next_move",
             "type": "boolean",
-            "description": "Whether O*NET's My Next Move site shows this title."
+            "description": "Whether the My Next Move site shows this title."
           }
         ],
         "missingValues": [
@@ -244,7 +244,8 @@
                 "type": "quantitative",
                 "axis": {
                   "title": "Number of job titles"
-                }
+                },
+                "stack": null
               }
             }
           },

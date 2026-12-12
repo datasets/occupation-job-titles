@@ -1,0 +1,278 @@
+{
+  "name": "occupation-job-titles",
+  "title": "Occupations and Their Job Titles (O*NET 31.0)",
+  "status": "structured",
+  "description": "54,269 job titles mapped to the 1,016 occupations of the US O*NET-SOC classification, so a title such as 'Barista' or 'Full Stack Developer' can be matched to a standard occupation code. The median occupation has 34 titles; factory work has the most, with 2,750 for 'Production Workers, All Other'. With occupation descriptions, preparation levels (job zones) and 8,189 titles reported by workers. From the US Department of Labor's O*NET 31.0 database.",
+  "version": "31.0",
+  "keywords": [
+    "job titles list",
+    "occupation titles with synonyms",
+    "job title to SOC code",
+    "O*NET alternate titles",
+    "O*NET job titles",
+    "occupation classification US",
+    "SOC codes list",
+    "job title taxonomy",
+    "occupation descriptions"
+  ],
+  "licenses": [
+    {
+      "name": "CC-BY-4.0",
+      "title": "O*NET 31.0 Database by the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), used under CC BY 4.0. O*NET is a trademark of USDOL/ETA.",
+      "path": "https://www.onetcenter.org/license_db.html"
+    }
+  ],
+  "sources": [
+    {
+      "title": "O*NET 31.0 Database, CSV files (Occupation Data, Job Titles, Sample of Reported Titles, Job Zones, Job Zone Reference)",
+      "path": "https://www.onetcenter.org/database.html"
+    },
+    {
+      "title": "O*NET 31.0 Data Dictionary: Job Titles",
+      "path": "https://www.onetcenter.org/dictionary/31.0/excel/job_titles.html"
+    },
+    {
+      "title": "O*NET 31.0 Database Content License",
+      "path": "https://www.onetcenter.org/license_db.html"
+    }
+  ],
+  "upkeep": {
+    "mode": "frozen",
+    "snapshot": "2026-12-12"
+  },
+  "resources": [
+    {
+      "name": "occupations",
+      "path": "data/occupations.csv",
+      "title": "The 1,016 O*NET-SOC occupations",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "primaryKey": [
+          "onet_soc_code"
+        ],
+        "fields": [
+          {
+            "name": "onet_soc_code",
+            "type": "string",
+            "description": "O*NET-SOC 2019 occupation code, e.g. 15-1252.00 (Software Developers). The first seven characters are the US Standard Occupational Classification (SOC) code."
+          },
+          {
+            "name": "soc_code",
+            "type": "string",
+            "description": "The 2018 SOC code the occupation belongs to (first seven characters of the O*NET-SOC code)."
+          },
+          {
+            "name": "title",
+            "type": "string",
+            "description": "Occupation title."
+          },
+          {
+            "name": "description",
+            "type": "string",
+            "description": "O*NET's description of the occupation."
+          },
+          {
+            "name": "job_zone",
+            "type": "integer",
+            "description": "Preparation needed, from O*NET's job zones: 2 = very little to some (zones 1 and 2 combined in 31.0), 3 = medium, 4 = considerable, 5 = extensive. Blank for 93 occupations O*NET does not rate (mostly 'All Other' groups)."
+          },
+          {
+            "name": "job_zone_name",
+            "type": "string",
+            "description": "O*NET's name for the job zone."
+          },
+          {
+            "name": "job_titles",
+            "type": "integer",
+            "description": "Number of job titles linked to the occupation in job-titles.csv."
+          },
+          {
+            "name": "reported_titles",
+            "type": "integer",
+            "description": "Number of titles in reported-titles.csv."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "job-titles",
+      "path": "data/job-titles.csv",
+      "title": "54,269 job titles and the occupation each belongs to",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "primaryKey": [
+          "onet_soc_code",
+          "job_title"
+        ],
+        "fields": [
+          {
+            "name": "onet_soc_code",
+            "type": "string",
+            "description": "O*NET-SOC 2019 occupation code, e.g. 15-1252.00 (Software Developers). The first seven characters are the US Standard Occupational Classification (SOC) code."
+          },
+          {
+            "name": "occupation",
+            "type": "string",
+            "description": "Occupation title."
+          },
+          {
+            "name": "job_title",
+            "type": "string",
+            "description": "Job or 'lay' title linked to the occupation (O*NET's Job Titles file, formerly Alternate Titles). A title can belong to several occupations."
+          },
+          {
+            "name": "short_title",
+            "type": "string",
+            "description": "Short form, where the title contains acronyms or jargon."
+          },
+          {
+            "name": "source_codes",
+            "type": "string",
+            "description": "O*NET source codes, comma-separated: 01 professional associations, 02 incumbents/occupational experts, 03 occupational code assignment, 04 SOC index, 07 government agencies, 08 USDOL-ETA/O*NET Center, 09 user input, 10 employer job postings."
+          },
+          {
+            "name": "sources",
+            "type": "string",
+            "description": "The same sources in words."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    },
+    {
+      "name": "reported-titles",
+      "path": "data/reported-titles.csv",
+      "title": "Job titles reported by workers in O*NET surveys",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "primaryKey": [
+          "onet_soc_code",
+          "reported_title"
+        ],
+        "fields": [
+          {
+            "name": "onet_soc_code",
+            "type": "string",
+            "description": "O*NET-SOC 2019 occupation code, e.g. 15-1252.00 (Software Developers). The first seven characters are the US Standard Occupational Classification (SOC) code."
+          },
+          {
+            "name": "occupation",
+            "type": "string",
+            "description": "Occupation title."
+          },
+          {
+            "name": "reported_title",
+            "type": "string",
+            "description": "A job title that workers or occupational experts in the occupation reported in O*NET data collection."
+          },
+          {
+            "name": "shown_in_my_next_move",
+            "type": "boolean",
+            "description": "Whether O*NET's My Next Move site shows this title."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "most-titles",
+      "title": "Factory work has the most job titles: 2,750 for 'Production Workers, All Other'; the median occupation has 34",
+      "description": "The 12 occupations with the most job titles in O*NET 31.0.",
+      "resources": [
+        "occupations"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 360,
+        "transform": [
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "job_titles",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 12"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "color": "#1d4ed8"
+            },
+            "encoding": {
+              "y": {
+                "field": "title",
+                "type": "nominal",
+                "sort": "-x",
+                "axis": {
+                  "title": null,
+                  "labelLimit": 320
+                }
+              },
+              "x": {
+                "field": "job_titles",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Number of job titles"
+                }
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4
+            },
+            "encoding": {
+              "y": {
+                "field": "title",
+                "type": "nominal",
+                "sort": "-x"
+              },
+              "x": {
+                "field": "job_titles",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "job_titles",
+                "type": "quantitative",
+                "format": ","
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@ A list of 54,269 job titles, each linked to one of the 1,016 occupations in the 
 
 - **A title can mean several jobs.** The 54,269 rows hold 44,779 different titles, and 6,324 of them belong to more than one occupation: "Engineer" to 40, "Machine Operator" to 42. "Full Stack Developer" maps to both Software Developers and Web Developers.
 - **Where titles come from.** Most come from the federal Standard Occupational Classification index (25,192) and other government agencies (20,174); 9,996 come from employer job postings and 10,972 from workers and occupational experts.
-- **Preparation.** O*NET rates 923 of the occupations: 337 need very little to some preparation, 208 medium, 226 considerable and 152 extensive (usually a graduate degree).
+- **Preparation.** O*NET rates 923 of the occupations: 337 need very little to some preparation, 208 medium, 226 considerable and 152 extensive (most need graduate school).
 
 ## Data
 

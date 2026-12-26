@@ -33,13 +33,20 @@ job_titles = [{"onet_soc_code": r["O*NET-SOC Code"], "occupation": r["Title"], "
 reported_titles = [{"onet_soc_code": r["O*NET-SOC Code"], "occupation": r["Title"], "reported_title": r["Reported Job Title"],
                     "shown_in_my_next_move": r["Shown in My Next Move"] == "Y"} for r in reported]
 
+by_title = {}
+for r in job_titles:
+    by_title.setdefault(r["job_title"], set()).add(r["occupation"])
+shared_titles = [{"job_title": t, "occupations": len(o), "occupation_names": "; ".join(sorted(o))}
+                 for t, o in sorted(by_title.items(), key=lambda x: (-len(x[1]), x[0])) if len(o) > 1]
+
 # Checks: the build stops if any fails.
 codes = {r["onet_soc_code"] for r in occupations}
 assert len(codes) == len(occupations) > 1000
 assert all(r["onet_soc_code"] in codes for r in job_titles + reported_titles)
 assert len({(r["onet_soc_code"], r["job_title"]) for r in job_titles}) == len(job_titles)
 
-for name, rows in (("occupations", occupations), ("job-titles", job_titles), ("reported-titles", reported_titles)):
+for name, rows in (("occupations", occupations), ("job-titles", job_titles), ("reported-titles", reported_titles),
+                   ("shared-titles", shared_titles)):
     with open(f"data/{name}.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=list(rows[0]), lineterminator="\n")
         w.writeheader()

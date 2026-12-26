@@ -189,9 +189,153 @@
           ""
         ]
       }
+    },
+    {
+      "name": "shared-titles",
+      "path": "data/shared-titles.csv",
+      "title": "Job titles that belong to more than one occupation",
+      "format": "csv",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "profile": "tabular-data-resource",
+      "schema": {
+        "primaryKey": [
+          "job_title"
+        ],
+        "fields": [
+          {
+            "name": "job_title",
+            "type": "string",
+            "description": "Job title, spelled exactly as in O*NET."
+          },
+          {
+            "name": "occupations",
+            "type": "integer",
+            "description": "Number of occupations that list this exact title."
+          },
+          {
+            "name": "occupation_names",
+            "type": "string",
+            "description": "Those occupations, separated by semicolons."
+          }
+        ],
+        "missingValues": [
+          ""
+        ]
+      }
     }
   ],
   "views": [
+    {
+      "name": "shared-titles",
+      "title": "“Engineer” could mean any of 40 occupations. “Machine operator” could mean 42",
+      "description": "The 12 job titles that belong to the most occupations in the US government's O*NET list, out of 44,779 different titles. Most titles belong to only one.",
+      "resources": [
+        "shared-titles"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "width": "container",
+        "height": 360,
+        "config": {
+          "view": {
+            "stroke": null
+          }
+        },
+        "transform": [
+          {
+            "calculate": "toNumber(datum.occupations)",
+            "as": "n"
+          },
+          {
+            "window": [
+              {
+                "op": "row_number",
+                "as": "rank"
+              }
+            ],
+            "sort": [
+              {
+                "field": "n",
+                "order": "descending"
+              },
+              {
+                "field": "job_title",
+                "order": "ascending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.rank <= 12"
+          }
+        ],
+        "encoding": {
+          "y": {
+            "field": "job_title",
+            "type": "nominal",
+            "sort": {
+              "field": "rank",
+              "order": "ascending"
+            },
+            "axis": {
+              "title": null,
+              "labelLimit": 190,
+              "labelFontSize": 12,
+              "ticks": false,
+              "domain": false
+            }
+          },
+          "x": {
+            "field": "n",
+            "type": "quantitative",
+            "axis": null
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "bar"
+            },
+            "encoding": {
+              "color": {
+                "condition": {
+                  "test": "datum.job_title === 'Engineer' || datum.job_title === 'Machine Operator'",
+                  "value": "#1d4ed8"
+                },
+                "value": "#b6bcc6"
+              },
+              "tooltip": [
+                {
+                  "field": "job_title",
+                  "title": "Job title"
+                },
+                {
+                  "field": "n",
+                  "title": "Occupations"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 13,
+              "fontWeight": "bold",
+              "color": "#111827"
+            },
+            "encoding": {
+              "text": {
+                "field": "n",
+                "type": "quantitative"
+              }
+            }
+          }
+        ]
+      }
+    },
     {
       "name": "most-titles",
       "title": "Factory work has the most job titles: 2,750 for 'Production Workers, All Other'; the median occupation has 34",

@@ -11,6 +11,7 @@ A list of 54,269 job titles, each linked to one of the 1,016 occupations in the 
 - `data/occupations.csv`: the 1,016 occupations (O*NET-SOC 2019 codes; 867 of them are standard SOC occupations, the rest more detailed O*NET splits), with title, description, job zone and the number of titles.
 - `data/job-titles.csv`: 54,269 job titles with their occupation code, a short form where the title uses jargon, and where O*NET got the title.
 - `data/reported-titles.csv`: 8,189 titles that workers and occupational experts reported in O*NET surveys.
+- `data/shared-titles.csv`: the 6,324 titles that belong to more than one occupation, with the number and names of those occupations.
 
 The O*NET-SOC code's first seven characters are the 2018 SOC code (for example 15-1252 Software Developers), which links to US Bureau of Labor Statistics employment and wage data.
 

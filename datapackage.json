@@ -2,7 +2,7 @@
   "name": "occupation-job-titles",
   "title": "Occupations and Their Job Titles (O*NET 31.0)",
   "status": "structured",
-  "description": "54,269 job titles mapped to the 1,016 occupations of the US O*NET-SOC classification, so a title such as 'Barista' or 'Pastry Chef' can be matched to a standard occupation code. The median occupation has 34 titles; factory work has the most, with 2,750 for 'Production Workers, All Other'. With occupation descriptions, preparation levels (job zones) and 8,189 titles reported by workers and occupational experts. From the US Department of Labor's O*NET 31.0 database.",
+  "description": "44,779 different job titles mapped to the 1,016 occupations of the US O*NET-SOC classification (54,269 links, because a title can belong to several), so a title such as 'Barista' or 'Pastry Chef' can be matched to a standard occupation code. The median occupation has 34 titles; factory work has the most, with 2,750 for 'Production Workers, All Other'. With occupation descriptions, preparation levels (job zones) and a sample of titles reported by workers and occupational experts. From the US Department of Labor's O*NET 31.0 database.",
   "version": "31.0",
   "keywords": [
     "job titles list",
